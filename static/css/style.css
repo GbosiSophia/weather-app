@@ -1,0 +1,151 @@
+* { box-sizing: border-box;}
+body {
+    margin: 0;
+    font: system-ui, Arial, sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #0b1220;
+    color: #fff;
+}
+#conditionIcon {
+    width: 40px;
+    height: 40px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.logo {
+    width: 40px;
+    height: 40px;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+.app {
+    width: min(500px, 92vw);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px sold rgba(255, 255, 255, 0.15);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+}
+h1 .logo {
+    font-size: 10px;
+    margin: 10px;
+    margin-bottom: 20px;
+
+}
+h1 {
+    margin: 0 0 12px;
+}
+.search {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.search input, .search select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0,0,0,0.25);
+    color: white;
+    outline: none;
+}
+.search button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    cursor: pointer;
+}
+.status {
+    min-height: 22px;
+    opacity:0.9;
+}
+.current {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background:rgba(0,0,0, 0.18);
+    margin-bottom: 14px;
+}
+.big {
+    font-size: 42px;
+    margin: 8px 0;
+}
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+.card {
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.18);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+}
+.card img {
+    width: 44px;
+    height: 44px;
+}
+.map-box {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0,0,0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* For dynamic backgrounds*/
+.app.sunny {
+    background: rgba(255,190, 80,0.12);
+}
+.app.cloudy {
+    background: rgba(160,180, 200,0.10);
+}
+.app.rainy {
+    background: rgba(60,110, 160,0.12);
+}
+.app.windy {
+    background: rgba(140,200, 255,0.10);
+}
+/* Rain layer (simple animated feel) */
+.rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.18),
+    rgba(255,255,255,0.18) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+  opacity: 0.25;
+  animation: rainMove 0.6s linear infinite;
+}
+@keyframes rainMove {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(20px); }
+}
+/* Wind layer (simple moving streaks) */
+.wind {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    20deg,
+    rgba(255,255,255,0.10),
+    rgba(255,255,255,0.10) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+  opacity: 0.18;
+  animation: windMove 1.2s linear infinite;
+}
+@keyframes windMove {
+  from { transform: translateX(-30px); }
+  to { transform: translateX(30px); }
+}

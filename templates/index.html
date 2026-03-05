@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main class="app" id="appRoot">
+        <h1>Weather App <img class="logo" src="/static/images/cloudy.png" alt="App logo.iconixar"></h1>
+
+
+        <section class="search">
+            <input id="cityInput" type="text" placeholder="Enter city (e.g., Lagos) " />
+            <select id="daysSelect">
+                <option value="3">3 Days</option>
+                <option value="7">7 Days</option>
+                <option value="14" selected>14 Days</option>
+            </select>
+            <button id="searchBtn">Check Weather</button>
+        </section>
+
+        <p class="status" id="statusMsg"></p>
+
+        <section class="current" id="currentSection" hidden>
+            <div class="current-left">
+                <h2 id="placeName"></h2>
+                <p id="localTime"></p>
+                <p class="big" id="temp"></p>
+                <p id="condition"></p>
+                <p id="humidity"></p>
+                <p id="wind"></p>
+            </div>
+
+            <div class="current-right">
+                <img id="conditionIcon" src="/static/images/weather-forecast.png" alt="Weather icon.iconixar"/>
+            </div>
+        </section>
+
+        <section class="forecast" id="forecastSection" hidden>
+            <h3>Forecast</h3>
+            <div class="forecast-grid" id="forecastGrid"></div>
+        </section>
+
+        <!--Map Placeholder-->
+        <section class="map" id="mapSection" hidden>
+            <!--<h3>Map(soon to be implemented...)</h3>-->
+            <div class="map-box" id="mapBox">
+                <p>Latitude and Longitude </p>
+                <p id="coords"></p>
+            </div>
+        </section>
+
+        <!--Containers for the background-->
+        <div class="rain" id="rainLayer" hidden></div>
+        <div class="wind" id="windLayer" hidden></div>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
